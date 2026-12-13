@@ -1,0 +1,149 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Check an email for common spam and phishing warning signs." />
+
+  <title>Email Spam Checker</title>
+
+  <!-- Load the compiled Tailwind CSS -->
+  <link href="./dist/output.css" rel="stylesheet" />
+
+  <!-- Load the frontend JavaScript -->
+  <script type="module" src="./src/main.js"></script>
+</head>
+
+<body class="min-h-screen bg-white text-slate-900 antialiased">
+
+  <div class="min-h-screen">
+
+    <main class="mx-auto flex max-w-6xl justify-center px-5 py-12 sm:px-8 sm:py-16">
+
+      <section class="w-full max-w-3xl">
+
+        <!-- Website header -->
+        <div class="mb-8 text-center">
+
+          <!-- Website logo -->
+          <img src="./assets/logo.png" alt="Email Spam Checker Logo"
+            class="mx-auto mb-4 h-30 w-auto object-contain">
+
+          <!-- Main heading -->
+          <h2 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
+            Don't Let a <span class="text-blue-800">Scam</span> Hit Your
+            <span class="text-blue-800">Inbox</span>
+          </h2>
+
+          <!-- Short website description -->
+          <p class="mx-auto mt-3 max-w-xl text-base leading-7 text-slate-500">
+            Not sure if an email is legitimate? Paste it below and let’s check for suspicious links, spam patterns, and
+            phishing attempts.
+          </p>
+
+        </div>
+
+        <!-- Main email checker card -->
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/60 sm:p-8">
+
+          <!-- Email input form -->
+          <form id="checker-form" class="space-y-5">
+
+            <!-- Email subject field -->
+            <div>
+              <label for="email-subject" class="mb-2 block text-sm font-bold text-slate-800">
+                Email Subject
+              </label>
+
+              <input id="email-subject" type="text" required placeholder="Enter email subject..."
+                class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-sm text-slate-800 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100" />
+            </div>
+
+            <!-- Email message field -->
+            <div>
+              <label for="email-content" class="mb-2 block text-sm font-bold text-slate-800">
+                Email Message
+              </label>
+
+              <textarea id="email-content" rows="9" required
+                placeholder="Paste the full email message here..."
+                class="w-full resize-y rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-sm leading-7 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"></textarea>
+            </div>
+
+            <!-- Scan button -->
+            <div class="border-t border-slate-100 pt-5">
+              <button id="scan-button" type="submit"
+                class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-800 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-indigo-700">
+                Scan Email
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Prediction result section (hidden until a result is available) -->
+          <section id="result" class="mt-7 hidden rounded-2xl border p-5 sm:p-6" aria-live="polite">
+
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+
+              <!-- Risk score display -->
+              <div id="score-ring"
+                class="flex h-28 w-28 shrink-0 flex-col items-center justify-center self-center rounded-full border-[7px] border-emerald-200 bg-emerald-50 text-emerald-700 sm:self-auto">
+
+                <span id="score-number"
+                  class="w-full text-center text-2xl font-extrabold leading-none tracking-tight">0%</span>
+
+                <span class="mt-1 text-[10px] font-bold uppercase tracking-wider">
+                  Risk score
+                </span>
+
+              </div>
+
+              <!-- Prediction details -->
+              <div class="min-w-0 flex-1 text-center sm:text-left">
+
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+
+                  <h3 class="text-lg font-extrabold text-slate-900">
+                    Scan complete
+                  </h3>
+
+                  <span id="risk-badge" class="rounded-full px-3 py-1 text-xs font-bold">
+                    Low risk
+                  </span>
+
+                </div>
+
+                <!-- Prediction summary -->
+                <p id="result-summary" class="mt-2 text-sm leading-6 text-slate-600"></p>
+
+                <!-- Risk score progress bar -->
+                <div class="mt-4 h-2.5 overflow-hidden rounded-full bg-slate-200">
+                  <div id="score-bar"
+                    class="h-full w-0 rounded-full bg-emerald-500 transition-all duration-700"></div>
+                </div>
+
+                <!-- Risk score labels -->
+                <div class="mt-1.5 flex justify-between text-[11px] font-medium text-slate-400">
+                  <span>0% · Low</span>
+                  <span>100% · High</span>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Website footer -->
+    <footer class="border-t border-slate-100 py-5 text-center text-xs text-slate-400">
+      Email Spam Checker <span class="mx-1">·</span> Simple email risk screening
+    </footer>
+
+  </div>
+
+</body>
+</html>

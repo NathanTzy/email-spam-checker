@@ -1,0 +1,18 @@
+{
+  "name": "email-spam-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:css:watch\" \"npm:serve\"",
+    "css:watch": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
+    "serve": "live-server --port=3000 --open=/",
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "concurrently": "^9.1.2",
+    "live-server": "^1.2.2",
+    "tailwindcss": "^4.1.0"
+  }
+}
