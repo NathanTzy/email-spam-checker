@@ -14,15 +14,10 @@ app = FastAPI(title="Email Spam Checker API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5500",
         "http://127.0.0.1:5500",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000"
     ],
     allow_credentials=False,
-    allow_methods=["*"],
+    allow_methods=["*"], 
     allow_headers=["*"]
 )
 
@@ -32,13 +27,12 @@ MODEL_PATH = Path(__file__).parent / "spam_model.keras"
 model = tf.keras.models.load_model(MODEL_PATH)
 
 
-# Define the email data received from the frontend
+
 class EmailInput(BaseModel):
     subject: str
     message: str
 
 
-# Check if the API is running
 @app.get("/")
 def home():
     return {
@@ -47,7 +41,6 @@ def home():
     }
 
 
-# Predict whether an email is spam or legitimate
 @app.post("/predict")
 def predict_email(data: EmailInput):
 
@@ -60,7 +53,6 @@ def predict_email(data: EmailInput):
         dtype=tf.string
     )
 
-    # Get the prediction from the trained model
     prediction = float(
         model(email_tensor, training=False).numpy()[0][0]
     )

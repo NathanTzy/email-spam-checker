@@ -1,6 +1,3 @@
-
-// Email Spam Checker - Frontend
-
 // FastAPI backend URL
 const API_URL = "http://127.0.0.1:8000/predict";
 
@@ -122,7 +119,6 @@ function displayResult(data) {
         "h-full rounded-full transition-all duration-700";
 
 
-    // Show red styles for spam emails
     if (isSpam) {
 
         scoreRing.classList.add(
@@ -147,7 +143,6 @@ function displayResult(data) {
 
     } else {
 
-        // Show green styles for legitimate emails
         scoreRing.classList.add(
             "border-emerald-200",
             "bg-emerald-50",
@@ -168,7 +163,6 @@ function displayResult(data) {
             `Spam probability: ${riskScore.toFixed(2)}%.`;
     }
 
-    // Scroll down to the prediction result
     resultSection.scrollIntoView({
         behavior: "smooth",
         block: "nearest"
